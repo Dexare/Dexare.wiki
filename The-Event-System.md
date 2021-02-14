@@ -1,0 +1,63 @@
+<div align="center">
+<h1>🖇️<br>The Event System</h1>
+</div>
+
+Events are emitted when certain things happen, whether that be any of the [Eris events](https://abal.moe/Eris/docs/Client#event-callCreate) or a Dexare event like the `logger` event. Along with the given properties of an event, Dexare provides a `ClientEvent` object as the first parameter for every event handler. From the object, you can get and set variables that are apart of that particular event. Event handlers are fired in an order based on the `before` and `after`s of each listener.
+
+## Creating listeners
+You can create listeners within a module, or outside of one. However all listeners are associated with a group name. If you are creating listeners in a module, then the group name would be your module name.
+```js
+/**     in a load() function...     */
+this.registerEvent(
+  'messageCreate',        // event name
+  (event, message) => {   // event handler, you can also bind functions within a module
+    // ...
+  },
+  {
+    // What listeners to be fired BEFORE this one.
+    before: ['moduleName', ...]
+    // What listeners to be fired AFTER this one.
+    after: ['moduleName', ...]
+  }
+);
+
+/**      outside of a module...     */
+client.events.register(
+  'test',                 // group name
+  'messageCreate',        // event name
+  (event, message) => {   // event handler
+    // ...
+  },
+  {
+    // What listeners to be fired BEFORE this one.
+    before: ['moduleName', ...]
+    // What listeners to be fired AFTER this one.
+    after: ['moduleName', ...]
+  }
+);
+```
+
+## Event variables
+`ClientEvent` objects are used for every event in Dexare and is used to store variables across the listeners. If there is a listener that checks for certain variables, you can set them and set that listener to be fired `after` yours. You can also do vice versa, and check for variables that a listener will set later and make sure that that listener is fired `before` yours.
+
+```js
+/**    inside the event handler function...    */
+// Make sure a specific variable exists...
+event.has('example/variable') // -> true/false
+
+// Get a variable...
+event.get('example/prefix') // -> can be ANYTHING
+
+// Set a variable...
+event.set('example/ran', true)
+```
+> **For TypeScript devs**: `event.get` returns `any`, so make sure to set what you expect with `event.get('...') as [thing]`.
+
+> To make sure variables do not clash with each other, you can prefix all of you variables with the name of the module and a slash.
+> Example: `example/variable`
+
+## Skipping events
+You can also completely cancel a handler by skipping it. **Make sure that the handler that you want to skip is set to be "fired" `after` yours.**
+```
+event.skip('moduleName')
+```
