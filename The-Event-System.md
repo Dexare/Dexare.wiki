@@ -4,6 +4,14 @@
 
 Events are emitted when certain things happen, whether that be any of the [Eris events](https://abal.moe/Eris/docs/Client#event-callCreate) or a Dexare event like the `logger` event. Along with the given properties of an event, Dexare provides a `ClientEvent` object as the first parameter for every event handler. From the object, you can get and set variables that are apart of that particular event. Event handlers are fired in an order based on the `before` and `after`s of each listener.
 
+## Dexare events
+Aside from Eris' events, Dexare has its own set of events it uses internally.
+- `logger` - An event specialized for custom loggers to use.
+  - `level: string` - What level the log is in. Technically this can be anything, but it is usually `debug`, `info`, `warn`, and `error`.
+  - `group: string` - What module/group this log is representing.
+  - `args: any[]` -  The arguments of the log.
+  - `extra?: LoggerExtra` - The extra data of the log.
+
 ## Creating listeners
 You can create listeners within a module, or outside of one. However all listeners are associated with a group name. If you are creating listeners in a module, then the group name would be your module name.
 ```js
