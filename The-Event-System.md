@@ -1,10 +1,10 @@
 <div align="center">
-<h1>🖇️<br>The Event System</h1>
+<h1><code>🖇️</code><br><br>The Event System</h1>
 </div>
 
 Events are emitted when certain things happen, whether that be any of the [Eris events](https://abal.moe/Eris/docs/Client#event-callCreate) or a Dexare event like the `logger` event. Along with the given properties of an event, Dexare provides a `ClientEvent` object as the first parameter for every event handler. From the object, you can get and set variables that are apart of that particular event. Event handlers are fired in an order based on the `before` and `after`s of each listener.
 
-## Dexare events
+## `🖇️📄` Dexare events
 Aside from Eris' events, Dexare has its own set of events it uses internally.
 - `logger` - An event specialized for custom loggers to use.
   - `level: string` - What level the log is in. Technically this can be anything, but it is usually `debug`, `info`, `warn`, and `error`.
@@ -12,7 +12,7 @@ Aside from Eris' events, Dexare has its own set of events it uses internally.
   - `args: any[]` -  The arguments of the log.
   - `extra?: LoggerExtra` - The extra data of the log.
 
-## Creating listeners
+## `🖇️➕` Creating listeners
 You can create listeners within a module, or outside of one. However all listeners are associated with a group name. If you are creating listeners in a module, then the group name would be your module name.
 ```js
 /**     in a load() function...     */
@@ -45,7 +45,7 @@ client.events.register(
 );
 ```
 
-## Event variables
+## `🖇️🔤` Event variables
 `ClientEvent` objects are used for every event in Dexare and is used to store variables across the listeners. If there is a listener that checks for certain variables, you can set them and set that listener to be fired `after` yours. You can also do vice versa, and check for variables that a listener will set later and make sure that that listener is fired `before` yours.
 
 ```js
@@ -64,7 +64,7 @@ event.set('example/ran', true)
 > To make sure variables do not clash with each other, you can prefix all of you variables with the name of the module and a slash.
 > Example: `example/variable`
 
-## Skipping events
+## `🖇️⏭️` Skipping events
 You can also completely cancel a handler by skipping it. **Make sure that the handler that you want to skip is set to be "fired" `after` yours.**
 ```
 event.skip('moduleName')
