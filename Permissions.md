@@ -2,7 +2,8 @@
 <h1><code>🚩</code><br><br>The Permissions System</h1>
 </div>
 
-Permissions are what you expect, but with Dexare, you can have custom permissions defined within the client. All Discord permissions (through Eris) are converted into permissions usable by Dexare.
+Permissions are what you expect, but with Dexare, you can have custom permissions defined within the client.  
+All [Discord permissions (through Eris)](https://abal.moe/Eris/docs/reference) are converted into permissions usable by Dexare.
 
 ```
                Eris  -->  Dexare
