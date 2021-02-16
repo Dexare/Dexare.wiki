@@ -15,9 +15,12 @@ const { DexareModule } = require('dexare');
 class ExampleModule extends DexareModule {
   constructor(client) {
     super(client, {
-      name: 'example',         // The name of the module, required
-      requires: ['commands']   // The modules that this module depends on, optional
+      name: 'example',                // The name of the module, required
+      requires: ['commands']          // The modules that this module depends on, optional
+      description: 'A neat module.'   // The description of the module, optional
     });
+
+    this.filePath = __filename;
   }
 
   // Fired when this module is loaded.
@@ -51,9 +54,12 @@ import Eris from 'eris';
 export default class ExampleModule<T extends DexareClient> extends DexareModule<T> {
   constructor(client: T) {
     super(client, {
-      name: 'example',         // The name of the module, required
-      requires: ['commands']   // The modules that this module depends on, optional
+      name: 'example',                // The name of the module, required
+      requires: ['commands']          // The modules that this module depends on, optional
+      description: 'A neat module.'   // The description of the module, optional
     });
+
+    this.filePath = __filename;
   }
 
   // Fired when this module is loaded.
@@ -76,14 +82,17 @@ export default class ExampleModule<T extends DexareClient> extends DexareModule<
 ```
 </details>
 
-## `🧩💉` Registering a Module
-You can register a module with `client.loadModules`.
+## `🧩💉` (un)Registering a Module
 ```js
 const ExampleModule = require('./module');
 
 // ...
 
+// Load the module in the client.
 client.loadModules(ExampleModule);
+
+// Unloads the module from the client.
+client.unloadModule('moduleName');
 ```
 
 ## `🧩🖇️` Handling Events
