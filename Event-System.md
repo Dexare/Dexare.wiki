@@ -1,5 +1,5 @@
 <div align="center">
-<h1><code>🖇️</code><br><br>The Event System</h1>
+<h1><code>🖇️</code><br><br>Event System</h1>
 </div>
 
 Events are emitted when certain things happen, whether that be any of the [Eris events](https://abal.moe/Eris/docs/Client#event-callCreate) or a Dexare event like the `logger` event. Along with the given properties of an event, Dexare provides a `ClientEvent` object as the first parameter for every event handler. From the object, you can get and set variables that are apart of that particular event. Event handlers are fired in an order based on the `before` and `after`s of each listener.
