@@ -118,7 +118,7 @@ This adds on to the defined prefix in the config (if any) and recognizes it as a
 
 </div>
 
-> Learn more about the event system [[here|The-Event-System]].
+> Learn more about the event system [[here|Events]].
 
 ## `🧩📃` Logging with Modules
 All modules have their own logger handler that sends events to Dexare's `logger` event for custom loggers to pick up on it.
