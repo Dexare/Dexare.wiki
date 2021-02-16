@@ -11,6 +11,9 @@ Aside from Eris' events, Dexare has its own set of events it uses internally.
   - `group: string` - What module/group this log is representing.
   - `args: any[]` -  The arguments of the log.
   - `extra?: LoggerExtra` - The extra data of the log.
+- `beforeConnect` - This event is fired before connecting to Discord.
+- `beforeDisconnect` - This event is fired before disconnecting from Discord.
+  - `reconnect: boolean | 'auto'` - The "reconnect" argument being sent to Eris.
 
 ## `🖇️➕` Creating listeners
 You can create listeners within a module, or outside of one. However all listeners are associated with a group name. If you are creating listeners in a module, then the group name would be your module name.
