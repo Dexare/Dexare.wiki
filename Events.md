@@ -72,6 +72,6 @@ event.set('example/ran', true)
 
 ## `🖇️⏭️` Skipping events
 You can also completely cancel a handler by skipping it. **Make sure that the handler that you want to skip is set to be "fired" `after` yours.**
-```
+```js
 event.skip('moduleName')
 ```
