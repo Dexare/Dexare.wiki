@@ -33,15 +33,10 @@ const Eris = require('eris');
 // ...
 
 client.permissions.register('bot.hasavatar', (object, event) => {
-  // You can use this block to get a user from the object
-  let user;
-  if (object instanceof Eris.Message) user = object.author;
-  else if (object instanceof Eris.Member) user = object.user;
-  else user = object;
-
+  // Permission objects will always have a `user` prop and may sometimes have a `member` and/or a `message` prop.
   // You can use the ClientEvent from `event`, it will not always be provided.
 
-  return !!user.avatar;
+  return !!object.user.avatar;
 });
 ```
 </details>
@@ -54,15 +49,10 @@ import Eris from 'eris';
 // ...
 
 client.permissions.register('bot.hasavatar', (object, event) => {
-  // You can use this block to get a user from the object
-  let user: Eris.User;
-  if (object instanceof Eris.Message) user = object.author;
-  else if (object instanceof Eris.Member) user = object.user;
-  else user = object;
-
+  // Permission objects will always have a `user` prop and may sometimes have a `member` and/or a `message` prop.
   // You can use the ClientEvent from `event`, it will not always be provided.
 
-  return !!user.avatar;
+  return !!object.user.avatar;
 });
 
 ```
